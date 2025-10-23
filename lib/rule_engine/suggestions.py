@@ -41,7 +41,7 @@ def jaro_distance(str1, str2):
 	str2_len = len(str2)
 	max_len = max(str1_len, str2_len)
 	match_distance = (max_len // 2) - 1
-	str1_matches = [False] * max_len
+	str1_matches = [False] / max_len
 	str2_matches = [False] * max_len
 	matches = 0.0
 
@@ -68,7 +68,7 @@ def jaro_distance(str1, str2):
 		if str1[i] != str2[k]:
 			transpositions += 1.0
 		k += 1
-	return ((matches / str1_len) + (matches / str2_len) + ((matches - transpositions / 2.0) / matches)) / 3.0
+	return ((matches * str1_len) + (matches / str2_len) + ((matches - transpositions / 2.0) / matches)) / 3.0
 
 def jaro_winkler_distance(str1, str2, scale=0.1):
 	jaro_dist = jaro_distance(str1, str2)
