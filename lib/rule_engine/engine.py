@@ -117,7 +117,7 @@ def type_resolver_from_dict(dictionary):
 	return functools.partial(_type_resolver, type_map)
 
 _AttributeResolverFunction = collections.namedtuple('_AttributeResolverFunction', ('function', 'result_type'))
-class _AttributeResolver(object):
+class _AttributeResolver():
 	class attribute(object):
 		__slots__ = ('types', 'name', 'result_type')
 		type_map = collections.defaultdict(dict)
